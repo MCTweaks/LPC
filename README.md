@@ -17,7 +17,7 @@ Based on [LPC](https://github.com/ThePM2/LPC) by wikmor and PM2.
 ## Install
 
 Put `LPC.jar` in `plugins/` (Spigot, Paper, Folia; Java 8 or newer) or `mods/` (Fabric; from 1.19 on with [Fabric API](https://modrinth.com/mod/fabric-api)).
-On Fabric only the server needs it.
+On Fabric it runs on dedicated servers only: a client does nothing with it, and AutoModpack leaves it out of the modpack.
 
 [LuckPerms](https://luckperms.net) is optional: when it is there, its prefixes, suffixes, meta and permissions are used.
 PlaceholderAPI is used on Spigot and Paper when it is there.

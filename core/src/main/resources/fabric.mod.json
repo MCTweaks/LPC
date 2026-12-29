@@ -8,7 +8,7 @@
 	"contributors": ["wikmor", "PM2"],
 	"contact": { "sources": "https://github.com/MCTweaks/LPC" },
 	"license": "Unlicense",
-	"environment": "*",
+	"environment": "server",
 	"depends": { "fabricloader": ">=0.15.0", "java": ">=8", "lpc-adapter": "*" },
 	"suggests": { "luckperms": "*" },
 	"jars": [

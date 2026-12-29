@@ -4,7 +4,7 @@
 	"version": "${version}",
 	"name": "LPC (Minecraft ${version}+)",
 	"license": "Unlicense",
-	"environment": "*",
+	"environment": "server",
 	"entrypoints": { "main": ["net.hetmastertje.lpc.fabric.LpcMod"] },
 	"mixins": ["lpc.mixins.json"],
 	"depends": { "minecraft": "${range}", "${api}": "*" },

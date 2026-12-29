@@ -42,6 +42,10 @@ public final class LpcMod implements ModInitializer {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("lpc")
+				.executes(context -> {
+					send(context.getSource(), "&cUsage: /lpc <clear|reload|debug <player>>");
+					return 0;
+				})
 				.then(Commands.literal("reload").executes(only("lpc.reload", context -> {
 					send(context.getSource(), lpc.reload() ? "&aLPC has been reloaded." : "&cconfig.yml has a mistake, see the console.");
 					return 1;
