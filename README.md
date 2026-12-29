@@ -1,2 +1,2 @@
 # LPC
-LPC Universal For Folia, Fabric, Paper. One Jar
+LuckPermsChat (LPC) Universal For Folia, Fabric, Paper. One Jar
