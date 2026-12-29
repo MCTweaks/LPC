@@ -1,6 +1,6 @@
 # LPC
 
-LuckPermsChat (LPC) Universal For Folia, Fabric, Paper. One Jar
+LuckPermsChat (LPC) Universal Edition For Folia, Fabric, Paper. One Jar
 
 Chat formatting with LuckPerms and MiniMessage.
 
