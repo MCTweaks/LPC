@@ -6,6 +6,8 @@ import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import net.kyori.adventure.text.minimessage.tag.standard.StandardTags;
 
+import java.util.function.Function;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** Legacy codes and MiniMessage tags mixed in one text: the codes become tags, then MiniMessage reads it all. */
@@ -44,15 +46,23 @@ final class Colors {
 
 	// A legacy color also ends bold, italic, ..., which is what <reset> does.
 	private static String hexToTags(String text) {
-		text = SPIGOT_HEX.matcher(text).replaceAll(m -> "<reset><#" + m.group(1).replaceAll("[&§]", "") + ">");
+		text = replace(SPIGOT_HEX, text, m -> "<reset><#" + m.group(1).replaceAll("[&§]", "") + ">");
 		return HEX.matcher(text).replaceAll("<reset><#$1>");
 	}
 
 	private static String codesToTags(String text) {
-		return CODE.matcher(text).replaceAll(m -> {
+		return replace(CODE, text, m -> {
 			int index = CODES.indexOf(Character.toLowerCase(m.group(1).charAt(0)));
 			return (index < 16 ? "<reset><" : "<") + TAGS[index] + ">";
 		});
+	}
+
+	// Matcher.replaceAll(Function) isn't in Java 8
+	private static String replace(Pattern pattern, String text, Function<Matcher, String> replacement) {
+		Matcher matcher = pattern.matcher(text);
+		StringBuffer out = new StringBuffer();
+		while (matcher.find()) matcher.appendReplacement(out, replacement.apply(matcher));
+		return matcher.appendTail(out).toString();
 	}
 
 	// MiniMessage throws on section signs, and one left over here means nothing.

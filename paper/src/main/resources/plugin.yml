@@ -3,7 +3,7 @@ description: Chat formatting with LuckPerms and MiniMessage.
 version: ${version}
 main: net.hetmastertje.lpc.paper.LpcPlugin
 authors: [wikmor, PM2, hetmastertje]
-api-version: "1.20"
+api-version: "1.13"
 folia-supported: true
 softdepend: [LuckPerms, PlaceholderAPI]
 commands:

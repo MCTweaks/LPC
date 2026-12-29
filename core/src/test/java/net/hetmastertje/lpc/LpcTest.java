@@ -5,7 +5,6 @@ import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import org.slf4j.LoggerFactory;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -30,7 +29,7 @@ class LpcTest {
 
 	private Lpc lpc(String config) throws Exception {
 		Files.writeString(folder.resolve("config.yml"), config);
-		return new Lpc(folder, 3465, false, LoggerFactory.getLogger("test"));
+		return Lpc.json(folder, 3465, false, (message, error) -> { });
 	}
 
 	private static Meta meta(String group, String prefix, String messageColor) {
@@ -107,9 +106,20 @@ class LpcTest {
 
 	@Test
 	void bundledConfigIsWrittenAndRead() {
-		Lpc lpc = new Lpc(folder.resolve("new"), 3465, false, LoggerFactory.getLogger("test"));
+		Lpc lpc = Lpc.json(folder.resolve("new"), 3465, false, (message, error) -> { });
 		assertTrue(Files.exists(folder.resolve("new/config.yml")));
 		String json = lpc.chat(UUID.randomUUID(), "Steve", "{\"text\":\"Steve\"}", "world", "hi", node -> false, s -> s);
 		assertEquals("Steve: hi", lpc.toNative(json, x -> { throw new IllegalArgumentException(); }, s -> s));
+	}
+
+	@Test
+	void sectionSignsForOldServers() throws Exception {
+		Files.writeString(folder.resolve("config.yml"), "chat-format: '<gradient:#ff0000:#0000ff>ab</gradient> {displayname}&r: &l{message}'");
+		String[] expected = {"§x§f§f§0§0§0§0a§x§0§0§0§0§f§fb§r §cNick§r: §lhi 100%", "§4a§1b§r §cNick§r: §lhi 100%"};
+		for (boolean hex : new boolean[]{true, false}) {
+			String line = Lpc.legacy(folder, hex, false, (message, error) -> { })
+					.chat(UUID.randomUUID(), "Steve", "§cNick", "world", "hi 100%", node -> false, s -> s);
+			assertEquals(expected[hex ? 0 : 1], line);
+		}
 	}
 }

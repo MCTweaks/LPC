@@ -12,7 +12,8 @@ dependencies {
 	compileOnly('me.clip:placeholderapi:2.11.6') { transitive = false }
 }
 
-tasks.withType(JavaCompile).configureEach { options.release = 17 }
+java { disableAutoTargetJvm() } // the API is for Java 17, this has to run on 8
+compileJava { options.release = 8 }
 
 processResources {
 	inputs.property 'version', version

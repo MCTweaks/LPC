@@ -19,6 +19,7 @@
 #   MiniMessage: <red>, <bold>, <#rrggbb>, <gradient:#ff0000:#0000ff>text</gradient>, <rainbow>text</rainbow>,
 #   <hover:show_text:'...'>, <click:suggest_command:'/msg {name} '>, ... (https://docs.papermc.io/adventure/minimessage/format)
 #   <sprite:"minecraft:items":"minecraft:item/coal"> needs Minecraft 1.21.9+
+#   Spigot, and Paper before 1.16.5: no hover, click and sprites. Before 1.16: the nearest of the 16 old colors.
 #
 # Permissions (operators have them all, unless a permissions plugin says otherwise):
 #   lpc.reload, lpc.clearchat, lpc.debug

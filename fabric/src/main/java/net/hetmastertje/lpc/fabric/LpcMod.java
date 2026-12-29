@@ -12,6 +12,7 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.PlayerList;
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
@@ -26,8 +27,11 @@ public final class LpcMod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		FabricLoader loader = FabricLoader.getInstance();
-		lpc = new Lpc(loader.getConfigDir().resolve("lpc"), dataVersion(),
-				loader.isModLoaded("luckperms"), LoggerFactory.getLogger("LPC"));
+		Logger logger = LoggerFactory.getLogger("LPC");
+		lpc = Lpc.json(loader.getConfigDir().resolve("lpc"), dataVersion(), loader.isModLoaded("luckperms"), (message, error) -> {
+			if (error == null) logger.info(message);
+			else logger.error(message, error);
+		});
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, registries, environment) -> dispatcher.register(Commands.literal("lpc")
 				.then(Commands.literal("reload").executes(only("lpc.reload", context -> {
