@@ -1,0 +1,15 @@
+pluginManagement {
+	repositories {
+		maven { url = 'https://maven.fabricmc.net/' }
+		gradlePluginPortal()
+	}
+}
+
+plugins {
+	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'LPC'
+include 'core', 'paper'
+// Each one is named after the first Minecraft version it runs on.
+['1.20.1', '1.20.5', '1.21.9', '26.1', '26.4'].each { include "fabric:$it" }

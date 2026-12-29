@@ -1,0 +1,29 @@
+// One Fabric adapter, set up by the gradle.properties next to it. 26.1 and up aren't obfuscated, so nothing to remap there.
+def obfuscated = minecraft_version.startsWith('1.')
+apply plugin: obfuscated ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+
+ext.modJar = obfuscated ? 'remapJar' : 'jar'
+base.archivesName = "lpc-fabric-${project.name}"
+
+sourceSets.main {
+	java.srcDirs = ['../src/main/java', "../$compat/src"]
+	resources.srcDirs = ['../src/main/resources']
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:$minecraft_version"
+	if (obfuscated) mappings loom.officialMojangMappings()
+	add(obfuscated ? 'modImplementation' : 'implementation', "net.fabricmc:fabric-loader:$loader_version")
+	add(obfuscated ? 'modImplementation' : 'implementation', fabricApi.module('fabric-command-api-v2', fabric_api_version))
+	compileOnly project(':core')
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = java_version as int }
+
+processResources {
+	def values = [version: project.name, range: minecraft_range]
+	inputs.properties values
+	filesMatching('fabric.mod.json') { expand values }
+}
+
+tasks.named(modJar) { archiveFileName = "lpc-fabric-${project.name}.jar" }

@@ -1,0 +1,31 @@
+name: LPC
+description: Chat formatting with LuckPerms and MiniMessage.
+version: ${version}
+main: net.hetmastertje.lpc.paper.LpcPlugin
+authors: [wikmor, PM2, hetmastertje]
+api-version: "1.20"
+folia-supported: true
+softdepend: [LuckPerms, PlaceholderAPI]
+commands:
+  lpc:
+    description: LPC commands.
+    usage: "Usage: /lpc <reload|clear|debug>"
+permissions:
+  lpc.reload:
+    description: Allows use of /lpc reload
+    default: op
+  lpc.clearchat:
+    description: Allows use of /lpc clear
+    default: op
+  lpc.debug:
+    description: Allows use of /lpc debug
+    default: op
+  lpc.colorcodes:
+    description: Allows color codes in chat messages
+    default: op
+  lpc.rgbcodes:
+    description: Allows hex color codes in chat messages
+    default: op
+  lpc.minimessage:
+    description: Allows MiniMessage color, gradient and rainbow tags in chat messages
+    default: op

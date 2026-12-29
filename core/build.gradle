@@ -1,0 +1,40 @@
+plugins {
+	id 'java-library'
+	id 'com.gradleup.shadow'
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+	compileOnly 'net.luckperms:api:5.4'
+	compileOnly 'org.slf4j:slf4j-api:2.0.7'
+	compileOnly 'com.google.code.gson:gson:2.10'
+	// 4.x, not 5.x: runs on Java 17
+	implementation 'net.kyori:adventure-text-minimessage:4.26.1'
+	implementation('net.kyori:adventure-text-serializer-gson:4.26.1') { exclude group: 'com.google.code.gson' }
+	implementation 'net.kyori:adventure-text-serializer-plain:4.26.1'
+	implementation 'org.yaml:snakeyaml:2.7'
+	testImplementation platform('org.junit:junit-bom:5.11.4')
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testImplementation 'net.kyori:adventure-text-serializer-legacy:4.26.1'
+	testImplementation 'com.google.code.gson:gson:2.10'
+	testImplementation 'org.slf4j:slf4j-simple:2.0.7'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 17 }
+test { useJUnitPlatform() }
+
+processResources {
+	inputs.property 'version', version
+	filesMatching('fabric.mod.json') { expand version: project.version }
+}
+
+// Own copies: the server's or another mod's version of these libraries must not get in the way.
+shadowJar {
+	relocate 'net.kyori', 'net.hetmastertje.lpc.libs.kyori'
+	relocate 'org.yaml.snakeyaml', 'net.hetmastertje.lpc.libs.snakeyaml'
+	mergeServiceFiles()
+	filesMatching('META-INF/services/**') { duplicatesStrategy = DuplicatesStrategy.INCLUDE }
+	exclude 'org/jetbrains/**', 'org/intellij/**', 'org/jspecify/**', '**/module-info.class'
+}

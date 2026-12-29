@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "lpc",
+	"version": "${version}",
+	"name": "LPC",
+	"description": "Chat formatting with LuckPerms and MiniMessage.",
+	"authors": ["hetmastertje"],
+	"contributors": ["wikmor", "PM2"],
+	"contact": { "sources": "https://github.com/MCTweaks/LPC" },
+	"license": "Unlicense",
+	"environment": "*",
+	"depends": { "fabricloader": ">=0.15.0", "java": ">=17", "lpc-adapter": "*" },
+	"suggests": { "luckperms": "*" },
+	"jars": [
+		{ "file": "META-INF/jars/lpc-fabric-1.20.1.jar" },
+		{ "file": "META-INF/jars/lpc-fabric-1.20.5.jar" },
+		{ "file": "META-INF/jars/lpc-fabric-1.21.9.jar" },
+		{ "file": "META-INF/jars/lpc-fabric-26.1.jar" },
+		{ "file": "META-INF/jars/lpc-fabric-26.4.jar" }
+	]
+}

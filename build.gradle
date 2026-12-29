@@ -1,0 +1,34 @@
+plugins {
+	id 'base'
+	id 'net.fabricmc.fabric-loom' version '1.20.2' apply false
+	id 'net.fabricmc.fabric-loom-remap' version '1.20.2' apply false
+	id 'com.gradleup.shadow' version '9.6.1' apply false
+}
+
+subprojects {
+	version = rootProject.version
+	tasks.withType(JavaCompile).configureEach {
+		options.encoding = 'UTF-8'
+	}
+}
+
+evaluationDependsOnChildren()
+
+def adapters = project(':fabric').subprojects
+
+// The jar for every platform: core + Paper plugin + one nested Fabric mod per range of Minecraft versions.
+tasks.register('universalJar', Jar) {
+	archiveFileName = 'LPC.jar'
+	destinationDirectory = file("../Jar's").directory ? file("../Jar's") : file('build/libs')
+	manifest.attributes 'paperweight-mappings-namespace': 'mojang'
+	from zipTree(project(':core').tasks.named('shadowJar').flatMap { it.archiveFile })
+	from project(':paper').sourceSets.main.output
+	into('META-INF/jars') {
+		adapters.each { from it.tasks.named(it.modJar) }
+	}
+	from 'UNLICENSE'
+	exclude 'META-INF/maven/**', 'META-INF/versions/**'
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.named('build') { dependsOn 'universalJar', ':core:test' }
