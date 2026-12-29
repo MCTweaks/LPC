@@ -1,0 +1,12 @@
+{
+	"schemaVersion": 1,
+	"id": "lpc-adapter",
+	"version": "${version}",
+	"name": "LPC (Minecraft ${version}+)",
+	"license": "Unlicense",
+	"environment": "*",
+	"entrypoints": { "main": ["net.hetmastertje.lpc.fabric.LpcMod"] },
+	"mixins": ["lpc.mixins.json"],
+	"depends": { "minecraft": "${range}", "${api}": "*" },
+	"custom": { "modmenu": { "parent": "lpc", "badges": ["library"] } }
+}

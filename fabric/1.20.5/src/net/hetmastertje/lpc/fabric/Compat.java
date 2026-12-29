@@ -33,4 +33,8 @@ public final class Compat {
 	static boolean isOp(ServerPlayer player) {
 		return player.serverLevel().getServer().getPlayerList().isOp(player.getGameProfile());
 	}
+
+	static void send(ServerPlayer to, Component text) {
+		to.sendSystemMessage(text, false);
+	}
 }

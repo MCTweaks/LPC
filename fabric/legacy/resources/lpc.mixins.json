@@ -1,0 +1,7 @@
+{
+	"required": true,
+	"package": "net.hetmastertje.lpc.fabric.mixin",
+	"compatibilityLevel": "JAVA_8",
+	"mixins": ["ChatMixin", "CommandsMixin"],
+	"injectors": { "defaultRequire": 1 }
+}

@@ -7,7 +7,8 @@ Chat formatting with LuckPerms and MiniMessage.
 | | Minecraft | |
 |---|---|---|
 | Paper, Folia | 1.16.5 and up | everything |
-| Fabric | 1.20.1 and up | everything |
+| Fabric | 1.16 and up | everything |
+| Fabric | 1.14 to 1.15.2 | every color becomes the nearest of the 16 old ones |
 | Spigot | 1.16 and up | no hover and click |
 | Spigot, Paper | 1.7.10 to 1.15.2 | no hover and click, and every color becomes the nearest of the 16 old ones |
 
@@ -15,7 +16,7 @@ Based on [LPC](https://github.com/ThePM2/LPC) by wikmor and PM2.
 
 ## Install
 
-Put `LPC.jar` in `plugins/` (Spigot, Paper, Folia; Java 8 or newer) or `mods/` (Fabric, with [Fabric API](https://modrinth.com/mod/fabric-api)).
+Put `LPC.jar` in `plugins/` (Spigot, Paper, Folia; Java 8 or newer) or `mods/` (Fabric; from 1.19 on with [Fabric API](https://modrinth.com/mod/fabric-api)).
 On Fabric only the server needs it.
 
 [LuckPerms](https://luckperms.net) is optional: when it is there, its prefixes, suffixes, meta and permissions are used.
@@ -58,4 +59,5 @@ folder exists, else to `build/libs/`.
 - `core`: formatting, config and LuckPerms, shared by every platform. Its libraries are relocated into the jar.
 - `paper`: the plugin for Spigot, Paper and Folia. `core` and `paper` are Java 8.
 - `fabric`: the mod, built once per range of Minecraft versions (`fabric/<first version>`) and nested in the one jar;
-  Fabric Loader picks the one that fits. `Compat` holds what differs between them.
+  Fabric Loader picks the one that fits. `shared` is in all of them, `layers` in their gradle.properties says what else:
+  `legacy` (before 1.19), `modern` (1.19.1 and up), `signed` (chat from 1.19.3 on) and their own folder.
